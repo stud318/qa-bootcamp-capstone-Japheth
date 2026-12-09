@@ -56,25 +56,27 @@ I will test the following behaviours:
 
 ## 5. Scenarios
 
-| ID  | Scenario                                                   | Steps                                | Expected Result                                                     | Source                                       | Type | Automate? |
-| :-- | :--------------------------------------------------------- | :----------------------------------- | :------------------------------------------------------------------ | :------------------------------------------- | :--- | :-------- |
-| S01 | Search for "pliers" returns only matching products         | Enter "pliers" in search box, submit | Every product shown has "pliers" in the name                        | Brief ("search by name")                     | UI   | Yes       |
-| S02 | Search for "pliers" via API returns only matching products | GET `/products?search=pliers`        | Every product in the response has "pliers" in the name              | Brief                                        | API  | Yes       |
-| S03 | Search with no matches shows a no-results message          | Search for "xyz123"                  | Empty results with a "no results" message                           | My assumption                                | UI   | Yes       |
-| S04 | Category filter shows only products from that category     | Click "Hand Tools"                   | Every product belongs to Hand Tools                                 | Brief ("narrow by category")                 | UI   | Yes       |
-| S05 | Category + price filter combined                           | Click "Hand Tools" + set price 0-50  | Every product belongs to Hand Tools and costs ≤ 50                  | Brief ("narrow by category and price range") | UI   | Yes       |
-| S06 | Sort by price (Low-High) shows cheapest first              | Click "Price (Low-High)"             | First product is the cheapest                                       | Brief ("sort by price")                      | UI   | Yes       |
-| S07 | Sort by price (Low-High) via API                           | GET `/products?sort=price,asc`       | First product in the response is the cheapest                       | Brief                                        | API  | Yes       |
-| S08 | Search is case-insensitive                                 | Search "PLIERS" and "pliers"         | Same results                                                        | My assumption                                | API  | Yes       |
-| S09 | Sort by price (High-Low) shows most expensive first        | Click "Price (High-Low)"             | First product is the most expensive                                 | Brief ("sort by price")                      | UI   | No        |
-| S10 | Sort by name (A-Z) shows products alphabetically           | Click "Name (A-Z)"                   | Products are sorted A-Z                                             | Brief ("sort by name")                       | UI   | No        |
-| S11 | Combined search + category filter                          | Search "pliers" + click "Hand Tools" | Only hand tool pliers are shown                                     | Brief                                        | UI   | Yes       |
-| S12 | Price filter boundary: exactly 0                           | Set min price to 0                   | Free products (if any) are shown, or empty                          | My assumption                                | UI   | No        |
-| S13 | Price filter boundary: exactly 200                         | Set max price to 200                 | Products at £200 are included                                       | My assumption                                | UI   | No        |
-| S14 | Search for a known product returns a non-empty result      | Search "hammer"                      | At least one hammer is shown                                        | Brief                                        | UI   | Yes       |
-| S15 | Search with a single character                             | Search "a"                           | Returns products containing "a" (or a message about minimum length) | My assumption                                | UI   | No        |
+| ID  | Scenario                                                   | Steps                                      | Expected Result                                                     | Source                                       | Type | Automate? |
+| :-- | :--------------------------------------------------------- | :----------------------------------------- | :------------------------------------------------------------------ | :------------------------------------------- | :--- | :-------- |
+| S01 | Search for "pliers" returns only matching products         | Enter "pliers" in search box, submit       | Every product shown has "pliers" in the name                        | Brief ("search by name")                     | UI   | Yes       |
+| S02 | Search for "pliers" via API returns only matching products | GET `/products?search=pliers`              | Every product in the response has "pliers" in the name              | Brief                                        | API  | Yes       |
+| S03 | Search with no matches shows a no-results message          | Search for "xyz123"                        | Empty results with a "no results" message                           | My assumption                                | UI   | Yes       |
+| S04 | Category filter shows only products from that category     | Click "Hand Tools"                         | Every product belongs to Hand Tools                                 | Brief ("narrow by category")                 | UI   | Yes       |
+| S05 | Category + price filter combined                           | Click "Hand Tools" + set price 0-50        | Every product belongs to Hand Tools and costs ≤ 50                  | Brief ("narrow by category and price range") | UI   | Yes       |
+| S06 | Sort by price (Low-High) shows cheapest first              | Click "Price (Low-High)"                   | First product is the cheapest                                       | Brief ("sort by price")                      | UI   | Yes       |
+| S07 | Sort by price (Low-High) via API                           | GET `/products?sort=price,asc`             | First product in the response is the cheapest                       | Brief                                        | API  | Yes       |
+| S08 | Search is case-insensitive                                 | Search "PLIERS" and "pliers"               | Same results                                                        | My assumption                                | API  | Yes       |
+| S09 | Sort by price (High-Low) shows most expensive first        | Click "Price (High-Low)"                   | First product is the most expensive                                 | Brief ("sort by price")                      | UI   | No        |
+| S10 | Sort by name (A-Z) shows products alphabetically           | Click "Name (A-Z)"                         | Products are sorted A-Z                                             | Brief ("sort by name")                       | UI   | No        |
+| S11 | Combined search + category filter                          | Search "pliers" + click "Hand Tools"       | Only hand tool pliers are shown                                     | Brief                                        | UI   | Yes       |
+| S12 | Price filter boundary: exactly 0                           | Set min price to 0                         | Free products (if any) are shown, or empty                          | My assumption                                | UI   | No        |
+| S13 | Price filter boundary: exactly 200                         | Set max price to 200                       | Products at £200 are included                                       | My assumption                                | UI   | No        |
+| S14 | Search for a known product returns a non-empty result      | Search "hammer"                            | At least one hammer is shown                                        | Brief                                        | UI   | Yes       |
+| S15 | Search with a single character                             | Search "a"                                 | Returns products containing "a" (or a message about minimum length) | My assumption                                | UI   | No        |
+| S16 | Combined filters with no match                             | Search "hammer" + click "Power Tools"      | Empty results with a no-results message                             | Brief ("narrow by category and price range") | UI   | Yes       |
+| S17 | Sort after filter                                          | Click "Hand Tools" then "Price (Low-High)" | All results are Hand Tools, sorted cheapest first                   | Brief                                        | UI   | Yes       |
 
-**Automation note:** S01, S02, S04, S05, S06, S07, S08, S11, and S14 are stable, repeatable, and high-value. They will be automated. S03 is also automatable but requires a reliable "no results" page. S09, S10, S12, S13, and S15 are left manual for now due to time constraints.
+**Automation note:** S01, S02, S04, S05, S06, S07, S08, S11, S14, S16, and S17 are stable, repeatable, and high-value. They will be automated. S03 is also automatable but requires a reliable "no results" page. S09, S10, S12, S13, and S15 are left manual for now due to time constraints.
 
 ## 6. Test Data and Environment
 
@@ -94,10 +96,10 @@ I will test the following behaviours:
 
 ## 7. Release Criteria
 
-| Decision                  | Criteria                                                                                                                                  |
-| :------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------- |
-| **Ship**                  | S01, S02, S04, S05, S06, S07, S08, S11, and S14 all pass. No critical bugs in search, filter, or sort.                                    |
-| **Hold**                  | S01 or S02 fails (search returns unrelated products), S03 fails (search shows empty when it shouldn't), or filters cannot combine at all. |
-| **Ship with known risks** | All functional scenarios pass, but cosmetic bugs (typos, labels, "UNDEFINED" category) remain. These are logged and accepted.             |
+| Decision                  | Criteria                                                                                                                       |
+| :------------------------ | :----------------------------------------------------------------------------------------------------------------------------- |
+| **Ship**                  | All functional scenarios (S01–S17) pass. No critical bugs in search, filter, or sort.                                          |
+| **Hold**                  | Any scenario that prevents a shopper from finding a product fails, or any data accuracy issue (wrong products shown) is found. |
+| **Ship with known risks** | All functional scenarios pass, but cosmetic bugs (typos, labels, "UNDEFINED" category) remain. These are logged and accepted.  |
 
 **Note on the live site:** This plan is based on the live site matching the release candidate. If the live site differs from the release build, the recommendation is conditional and should be re-verified against the actual release.
