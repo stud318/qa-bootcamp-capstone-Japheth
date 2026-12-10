@@ -14,7 +14,7 @@ export class SearchPage {
   }
 
   async goto() {
-    await this.page.goto("/");
+    await this.page.goto("https://practicesoftwaretesting.com/");
   }
 
   async searchFor(term: string) {
