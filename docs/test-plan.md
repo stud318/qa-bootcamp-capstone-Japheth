@@ -1,7 +1,7 @@
 # Test Plan: Toolshop Release 2.4 — Product Search, Filter and Sort
 
 **Author:** Japheth Kiplagat
-**Date:** 10 December 2026
+**Date:** 11 December 2026
 **Environment:** Live Toolshop site (`https://practicesoftwaretesting.com`) and API (`https://api.practicesoftwaretesting.com`)
 
 ---
@@ -61,27 +61,31 @@ I will test the following behaviours:
 
 ## 5. Scenarios
 
-| ID  | Scenario                                                   | Steps                                      | Expected Result                                        | Source                              | Type | Automate? |
-| :-- | :--------------------------------------------------------- | :----------------------------------------- | :----------------------------------------------------- | :---------------------------------- | :--- | :-------- |
-| S01 | Search for "pliers" returns only matching products         | Enter "pliers" in search box, submit       | Every product shown has "pliers" in the name           | Product owner's answers + Brief     | UI   | Yes       |
-| S02 | Search for "pliers" via API returns only matching products | GET `/products?search=pliers`              | Every product in the response has "pliers" in the name | Product owner's answers + Brief     | API  | Yes       |
-| S03 | Search with no matches shows a no-results message          | Search for "xyz123"                        | Empty results with a "no results" message              | Product owner's answers             | UI   | Yes       |
-| S04 | Category filter shows only products from that category     | Click "Hand Tools"                         | Every product belongs to Hand Tools                    | Product owner's answers + Brief     | UI   | Yes       |
-| S05 | Category + price filter combined                           | Click "Hand Tools" + set price 0-50        | Every product belongs to Hand Tools and costs ≤ 50     | Product owner's answers + Brief     | UI   | Yes       |
-| S06 | Sort by price (Low-High) shows cheapest first              | Click "Price (Low-High)"                   | First product is the cheapest                          | Product owner's answers + Brief     | UI   | Yes       |
-| S07 | Sort by price (Low-High) via API                           | GET `/products?sort=price,asc`             | First product in the response is the cheapest          | Product owner's answers + Brief     | API  | Yes       |
-| S08 | Search is case-insensitive                                 | Search "PLIERS" and "pliers"               | Same results                                           | Product owner's answers             | API  | Yes       |
-| S09 | Sort by price (High-Low) shows most expensive first        | Click "Price (High-Low)"                   | First product is the most expensive                    | Product owner's answers + Brief     | UI   | No        |
-| S10 | Sort by name (A-Z) shows products alphabetically           | Click "Name (A-Z)"                         | Products are sorted A-Z                                | Product owner's answers + Brief     | UI   | No        |
-| S11 | Combined search + category filter                          | Search "pliers" + click "Hand Tools"       | Only hand tool pliers are shown                        | Product owner's answers + Brief     | UI   | Yes       |
-| S12 | Price filter boundary: exactly 0                           | Set min price to 0                         | Products at £0 are included (both ends included)       | Product owner's answers             | UI   | No        |
-| S13 | Price filter boundary: exactly 200                         | Set max price to 200                       | Products at £200 are included (both ends included)     | Product owner's answers             | UI   | No        |
-| S14 | Search for a known product returns a non-empty result      | Search "hammer"                            | At least one hammer is shown                           | Product owner's answers + Brief     | UI   | Yes       |
-| S15 | Search with a single character                             | Search "a"                                 | Returns products containing "a"                        | My assumption (PO said not decided) | UI   | No        |
-| S16 | Combined filters with no match                             | Search "hammer" + click "Power Tools"      | Empty results with a no-results message                | Product owner's answers             | UI   | Yes       |
-| S17 | Sort after filter                                          | Click "Hand Tools" then "Price (Low-High)" | All results are Hand Tools, sorted cheapest first      | Product owner's answers             | UI   | Yes       |
+| ID  | Scenario                                                   | Steps                                      | Expected Result                                        | Source                              | Type | Automate? | Status                               |
+| :-- | :--------------------------------------------------------- | :----------------------------------------- | :----------------------------------------------------- | :---------------------------------- | :--- | :-------- | :----------------------------------- |
+| S01 | Search for "pliers" returns only matching products         | Enter "pliers" in search box, submit       | Every product shown has "pliers" in the name           | Product owner's answers + Brief     | UI   | Yes       | Automated (test.fail - known defect) |
+| S02 | Search for "pliers" via API returns only matching products | GET `/products?search=pliers`              | Every product in the response has "pliers" in the name | Product owner's answers + Brief     | API  | Yes       | Automated (test.fail - known defect) |
+| S03 | Search with no matches shows a no-results message          | Search for "xyz123"                        | Empty results with a "no results" message              | Product owner's answers             | UI   | Yes       | Skipped (time constraint)            |
+| S04 | Category filter shows only products from that category     | Click "Hand Tools"                         | Every product belongs to Hand Tools                    | Product owner's answers + Brief     | UI   | Yes       | Automated                            |
+| S05 | Category + price filter combined                           | Click "Hand Tools" + set price 0-50        | Every product belongs to Hand Tools and costs ≤ 50     | Product owner's answers + Brief     | UI   | Yes       | Automated                            |
+| S06 | Sort by price (Low-High) shows cheapest first              | Click "Price (Low-High)"                   | First product is the cheapest                          | Product owner's answers + Brief     | UI   | Yes       | Automated                            |
+| S07 | Sort by price (Low-High) via API                           | GET `/products?sort=price,asc`             | First product in the response is the cheapest          | Product owner's answers + Brief     | API  | Yes       | Automated                            |
+| S08 | Search is case-insensitive                                 | Search "PLIERS" and "pliers"               | Same results                                           | Product owner's answers             | API  | Yes       | Automated                            |
+| S09 | Sort by price (High-Low) shows most expensive first        | Click "Price (High-Low)"                   | First product is the most expensive                    | Product owner's answers + Brief     | UI   | No        | Manual (Passed)                      |
+| S10 | Sort by name (A-Z) shows products alphabetically           | Click "Name (A-Z)"                         | Products are sorted A-Z                                | Product owner's answers + Brief     | UI   | No        | Manual (Passed)                      |
+| S11 | Combined search + category filter                          | Search "pliers" + click "Hand Tools"       | Only hand tool pliers are shown                        | Product owner's answers + Brief     | UI   | Yes       | Manual (Passed)                      |
+| S12 | Price filter boundary: exactly 0                           | Set min price to 0                         | Products at £0 are included (both ends included)       | Product owner's answers             | UI   | No        | Skipped (time constraint)            |
+| S13 | Price filter boundary: exactly 200                         | Set max price to 200                       | Products at £200 are included (both ends included)     | Product owner's answers             | UI   | No        | Skipped (time constraint)            |
+| S14 | Search for a known product returns a non-empty result      | Search "hammer"                            | At least one hammer is shown                           | Product owner's answers + Brief     | UI   | Yes       | Manual (Passed)                      |
+| S15 | Search with a single character                             | Search "a"                                 | Returns products containing "a"                        | My assumption (PO said not decided) | UI   | No        | Skipped (time constraint)            |
+| S16 | Combined filters with no match                             | Search "hammer" + click "Power Tools"      | Empty results with a no-results message                | Product owner's answers             | UI   | Yes       | Manual (Passed)                      |
+| S17 | Sort after filter                                          | Click "Hand Tools" then "Price (Low-High)" | All results are Hand Tools, sorted cheapest first      | Product owner's answers             | UI   | Yes       | Manual (Passed)                      |
 
-**Automation note:** S01, S02, S04, S05, S06, S07, S08, S11, S14, S16, and S17 are stable, repeatable, and high-value. They will be automated. S09, S10, S12, S13, and S15 are left manual for now.
+**Automation summary:**
+
+- **Automated:** S01, S02, S04, S05, S06, S07, S08
+- **Manual:** S09, S10, S11, S14, S16, S17
+- **Skipped:** S03, S12, S13, S15 (time constraints)
 
 ## 6. Test Data and Environment
 

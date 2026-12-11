@@ -60,12 +60,24 @@ Run these steps in order from a terminal.
 
 ## Folders
 
-| Folder     | What it is for |
-|------------|----------------|
+| Folder     | What it is for                                                                  |
+| ---------- | ------------------------------------------------------------------------------- |
 | `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`.     |
 
 ## Scripts
 
 - `npm run check`: checks your `.env` and that you can reach the Toolshop API.
 - `npm test`: runs the Playwright tests in `tests/`.
+
+# QA Bootcamp Capstone - Japheth
+
+This repo contains the automated tests for the Toolshop Release 2.4 Capstone (Search, Filter, Sort).
+
+## How to run the tests (3 commands)
+
+1. **Install dependencies and Chromium:**
+   ```bash
+   npm install
+   npx playwright install chromium
+   ```
